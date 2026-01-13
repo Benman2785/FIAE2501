@@ -102,7 +102,6 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
         } catch (Exception e) {
             e.printStackTrace();
         } finally {
-
             try {
                 if (output != null) {
                     output.flush();
@@ -129,8 +128,8 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
         values.put(USER_COLUMN_NAME, user.getUsername());
         values.put(USER_COLUMN_PW, user.getPw());
         String dateTime = user.getErstelltAm().get(Calendar.DAY_OF_MONTH)
-                + "." + user.getErstelltAm().get(Calendar.MONTH)
-                + "." + user.getErstelltAm().get(Calendar.YEAR);
+                + "-" + user.getErstelltAm().get(Calendar.MONTH)
+                + "-" + user.getErstelltAm().get(Calendar.YEAR);
         values.put(USER_COLUMN_ERSTELLTAM, dateTime);
         values.put(USER_COLUMN_AKTIV, user.getAktiv());
 
@@ -154,13 +153,13 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
         values.put(USER_COLUMN_NAME, user.getUsername());
         values.put(USER_COLUMN_PW, user.getPw());
         String dateTime = user.getErstelltAm().get(Calendar.DAY_OF_MONTH)
-                + "." + user.getErstelltAm().get(Calendar.MONTH)
-                + "." + user.getErstelltAm().get(Calendar.YEAR);
+                + "-" + user.getErstelltAm().get(Calendar.MONTH)
+                + "-" + user.getErstelltAm().get(Calendar.YEAR);
         values.put(USER_COLUMN_ERSTELLTAM, dateTime);
         values.put(USER_COLUMN_AKTIV, user.getAktiv());
 
         // Insert the new row and returning the primary key value of the new row
-        long newRowId = database.update(TABLE_USER, values, "username = " + user.getUsername(), null);
+        long newRowId = database.update(TABLE_USER, values, "username = '" + user.getUsername() + "'", null);
 
         return newRowId != -1;
     }
@@ -190,7 +189,7 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
         this.database = getReadableDatabase();
         User user = null;
 
-        String sql = "SELECT  * FROM " + TABLE_USER + " WHERE username = " + "'" + username +"'";
+        String sql = "SELECT * FROM " + TABLE_USER + " WHERE username = " + "'" + username +"'";
         Cursor cursorUser = database.rawQuery(sql, null);
 
         if (cursorUser.moveToFirst()) {
@@ -198,8 +197,9 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
                 //String userName = cursorUser.getString(1);
                 String pw = cursorUser.getString(2);
                 String dateTime = cursorUser.getString(3);
+                dateTime = dateTime.replace(".","-");
                 SimpleDateFormat sdf =
-                        new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.GERMANY);
+                        new SimpleDateFormat("dd-MM-yyyy", Locale.GERMANY);
                 sdf.parse(dateTime);
                 Calendar cal = sdf.getCalendar();
                 cal.set(Calendar.MONTH, cal.get(Calendar.MONTH)+1);
@@ -224,7 +224,7 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
         this.database = getReadableDatabase();
         ArrayList<User> userList = new ArrayList<>();
 
-        String sql = "SELECT  * FROM " + TABLE_USER;
+        String sql = "SELECT * FROM " + TABLE_USER;
         Cursor cursorUser = database.rawQuery(sql, null);
 
         if (cursorUser.moveToFirst()) {
@@ -232,8 +232,9 @@ public class DatabaseHelperOpen extends SQLiteOpenHelper {
                 String username = cursorUser.getString(1);
                 String pw = cursorUser.getString(2);
                 String dateTime = cursorUser.getString(3);
+                dateTime = dateTime.replace(".","-");
                 SimpleDateFormat sdf =
-                        new SimpleDateFormat("dd.MM.yyyy HH:mm:ss", Locale.GERMANY);
+                        new SimpleDateFormat("dd-MM-yyyy", Locale.GERMANY);
                 sdf.parse(dateTime);
                 Calendar cal = sdf.getCalendar();
                 cal.set(Calendar.MONTH, cal.get(Calendar.MONTH)+1);

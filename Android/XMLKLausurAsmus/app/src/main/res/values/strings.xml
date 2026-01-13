@@ -16,4 +16,10 @@
     <string name="benutzername">Benutzername</string>
     <string name="mit_twitteraccount_anmelden">Mit Twitteraccount anmelden</string>
     <string name="mit_facebookaccount_anmelden">Mit Facebookaccount anmelden</string>
+    <string name="benutzername_oder_passwort_falsch">Benutzername oder Passwort falsch</string>
+    <string name="sie_sind_noch_nicht_registriert">Sie sind noch nicht registriert</string>
+    <string name="nias">nias</string>
+    <string name="geheim">geheim</string>
+    <string name="passwort_best_tigen">Passwort bestätigen</string>
+    <string name="speichern">Speichern</string>
 </resources>

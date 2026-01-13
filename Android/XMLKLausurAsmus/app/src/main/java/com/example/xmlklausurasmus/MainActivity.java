@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -99,13 +100,26 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
             try (DatabaseHelperOpen dbHelperOpen = new DatabaseHelperOpen(getApplicationContext())){
                 dbHelperOpen.createDataBase();
                 User foundedUser = dbHelperOpen.getUserByUsername(username);
-                
-                // TODO überprüfen des gefundenen Userobjekts
-                Intent mainIntent = new Intent(MainActivity.this, MainMenuActivity.class);
-                // Werte dem Intent mitgeben
-                mainIntent.putExtra("username", username);
-                mainIntent.putExtra("pw", pw);
-                startActivity(mainIntent);
+
+                // Wenn foundedUser == null, username nicht registriert
+                if(foundedUser != null) {
+                    if (foundedUser.getUsername().equals(username) && foundedUser.getPw().equals(pw)) {
+                        Intent mainIntent = new Intent(MainActivity.this, MainMenuActivity.class);
+                        // Werte dem Intent mitgeben
+                        mainIntent.putExtra("username", username);
+                        mainIntent.putExtra("pw", pw);
+                        startActivity(mainIntent);
+                    } else {
+                        Toast.makeText(getApplicationContext(),
+                                getResources().getString(R.string.benutzername_oder_passwort_falsch),
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+                else {
+                    Toast.makeText(getApplicationContext(),
+                            getResources().getString(R.string.sie_sind_noch_nicht_registriert), Toast.LENGTH_SHORT).show();
+
+                }
             }catch (Exception e) {
                     throw new RuntimeException(e);
             }

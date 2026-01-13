@@ -3,7 +3,7 @@ package com.example.xmlklausurasmus.db;
 import java.util.Calendar;
 
 /**
- * @author ass
+ * @author Ass
  *
  * erstellt am 04.11.2025
  *
